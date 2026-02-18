@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Google Fonts Import ===== */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600&display=swap');
+
+/* ===== Base Styles ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Lato', 'Helvetica', 'Arial', sans-serif;
+  background-color: #FAF8F5;
+  color: #3D2E22;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ===== Custom Component Classes ===== */
+@layer components {
+  /* Elegant card with warm shadow */
+  .warm-card {
+    @apply bg-white/90 backdrop-blur-sm border border-park-tan/20 rounded-xl shadow-lg;
+  }
+
+  /* Glass card - warm version */
+  .glass-card {
+    @apply backdrop-blur-sm bg-white/70 border border-park-tan/30 rounded-xl shadow-md;
+  }
+
+  /* Dark glass card for dark sections */
+  .glass-card-dark {
+    @apply backdrop-blur-sm bg-park-brown-deep/80 border border-park-tan/20 rounded-xl;
+  }
+
+  /* Gradient text - earth tones */
+  .gradient-text {
+    @apply bg-gradient-to-r from-park-brown via-park-gold to-park-tan bg-clip-text text-transparent;
+  }
+
+  /* Primary button - warm brown gradient */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 
+           bg-gradient-to-r from-park-brown to-park-brown-dark
+           text-white font-body font-bold rounded-lg
+           transition-all duration-300 ease-in-out
+           hover:from-park-brown-dark hover:to-park-brown
+           hover:shadow-lg hover:shadow-park-brown/30
+           active:scale-95;
+  }
+
+  /* Secondary button - outlined warm */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3
+           border-2 border-park-brown text-park-brown font-body font-bold rounded-lg
+           transition-all duration-300 ease-in-out
+           hover:bg-park-brown hover:text-white
+           active:scale-95;
+  }
+
+  /* Gold accent button */
+  .btn-gold {
+    @apply inline-flex items-center justify-center px-6 py-3
+           bg-gradient-to-r from-park-gold to-park-tan
+           text-park-brown-deep font-body font-bold rounded-lg
+           transition-all duration-300 ease-in-out
+           hover:from-park-tan hover:to-park-gold
+           hover:shadow-lg hover:shadow-park-gold/30
+           active:scale-95;
+  }
+
+  /* Section padding */
+  .section-padding {
+    @apply py-12 sm:py-16 md:py-24 px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Container */
+  .container-custom {
+    @apply max-w-7xl mx-auto;
+  }
+
+  /* Section heading */
+  .section-heading {
+    @apply font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-park-brown-dark mb-4;
+  }
+
+  /* Section subheading */
+  .section-subheading {
+    @apply font-body text-base sm:text-lg md:text-xl text-park-warm-gray max-w-2xl;
+  }
+
+  /* Form input - warm style */
+  .form-input {
+    @apply w-full px-4 py-3 bg-white border border-park-tan/40 rounded-lg
+           text-park-brown-dark placeholder-park-warm-gray/60
+           focus:outline-none focus:ring-2 focus:ring-park-gold/50 focus:border-park-gold
+           transition-all duration-300 font-body;
+  }
+
+  /* Form textarea */
+  .form-textarea {
+    @apply w-full px-4 py-3 bg-white border border-park-tan/40 rounded-lg
+           text-park-brown-dark placeholder-park-warm-gray/60
+           focus:outline-none focus:ring-2 focus:ring-park-gold/50 focus:border-park-gold
+           transition-all duration-300 font-body resize-none;
+  }
+
+  /* Section divider - elegant transition between sections */
+  .section-divider {
+    @apply relative;
+  }
+  .section-divider::after {
+    content: '';
+    @apply absolute bottom-0 left-1/2 -translate-x-1/2 w-24 h-[1px] bg-gradient-to-r from-transparent via-park-gold/40 to-transparent;
+  }
+}
+
+/* ===== Scrollbar Styling ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F0EDE8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B8A88A;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5C4A3A;
+}
+
+/* ===== Selection ===== */
+::selection {
+  background-color: #C4A96A;
+  color: #2C1F14;
+}
+
+/* ===== Animations ===== */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes gentle-pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes scroll-indicator {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(10px);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-scroll-indicator {
+  animation: scroll-indicator 2s ease-in-out infinite;
+}
+
+.animate-gentle-pulse {
+  animation: gentle-pulse 3s ease-in-out infinite;
+}
